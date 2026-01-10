@@ -3,7 +3,12 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import FluidBackground from "../components/FluidBackground";
+import AboutSection from "../components/AboutSection";
+import ProjectsSection from "../components/ProjectsSection";
+import SkillsSection from "../components/SkillsSection";
+import ContactSection from "../components/ContactSection";
 import "./portfolio.css";
+import "./sections.css";
 
 export default function Home() {
   const [theme, setTheme] = useState(null);
@@ -52,9 +57,18 @@ export default function Home() {
       setIsLoading(false);
     }
   };
+
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const cards = [
     {
       label: "Me",
+      sectionId: "me",
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -64,6 +78,7 @@ export default function Home() {
     },
     {
       label: "Projects",
+      sectionId: "projects",
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
@@ -73,6 +88,7 @@ export default function Home() {
     },
     {
       label: "Skills",
+      sectionId: "skills",
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <polygon points="12 2 2 7 12 12 22 7 12 2" />
@@ -83,6 +99,7 @@ export default function Home() {
     },
     {
       label: "Contact",
+      sectionId: "contact",
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
@@ -94,6 +111,7 @@ export default function Home() {
     },
     {
       label: "Resume",
+      sectionId: "resume",
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -182,7 +200,11 @@ export default function Home() {
 
         <div className="navigationGrid">
           {cards.map((card, index) => (
-            <div key={index} className="navCard">
+            <div
+              key={index}
+              className="navCard"
+              onClick={() => scrollToSection(card.sectionId)}
+            >
               <div className="iconWrapper">{card.icon}</div>
               <span className="cardLabel">{card.label}</span>
             </div>
@@ -191,6 +213,12 @@ export default function Home() {
 
         <div className="watermark">adityasanwal</div>
       </main>
+
+      {/* Sections */}
+      <AboutSection />
+      <ProjectsSection />
+      <SkillsSection />
+      <ContactSection />
     </>
   );
 }
