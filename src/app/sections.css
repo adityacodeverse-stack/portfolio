@@ -450,9 +450,14 @@
         gap: 2rem;
     }
 
-    .projects-grid,
     .skills-grid {
         grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        min-width: 280px;
+        /* Smaller width for mobile */
+        max-width: 280px;
     }
 
     .stats-grid {

@@ -9,12 +9,14 @@ import SkillsSection from "../components/SkillsSection";
 import ContactSection from "../components/ContactSection";
 import "./portfolio.css";
 import "./sections.css";
+import "./chat-styles.css";
 
 export default function Home() {
   const [theme, setTheme] = useState(null);
   const [query, setQuery] = useState("");
-  const [response, setResponse] = useState("");
+  const [messages, setMessages] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [chatMode, setChatMode] = useState(false);
 
   useEffect(() => {
     // Check for saved theme or system preference
@@ -37,8 +39,12 @@ export default function Home() {
     if (e && e.key !== "Enter" && e.type !== "click") return;
     if (!query.trim()) return;
 
+    const userMessage = { role: 'user', content: query };
+    setMessages(prev => [...prev, userMessage]);
+    setChatMode(true);
+    setQuery("");
     setIsLoading(true);
-    setResponse("");
+
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
@@ -46,13 +52,14 @@ export default function Home() {
         body: JSON.stringify({ message: query }),
       });
       const data = await res.json();
-      if (data.error) {
-        setResponse("Error: " + data.error);
-      } else {
-        setResponse(data.text);
-      }
+
+      const aiMessage = {
+        role: 'ai',
+        content: data.error ? "Error: " + data.error : data.text
+      };
+      setMessages(prev => [...prev, aiMessage]);
     } catch (err) {
-      setResponse("Sorry, I couldn't connect to the AI.");
+      setMessages(prev => [...prev, { role: 'ai', content: "Sorry, I couldn't connect to the AI." }]);
     } finally {
       setIsLoading(false);
     }
@@ -133,7 +140,7 @@ export default function Home() {
         }
       `}</style>
       <FluidBackground theme={theme} />
-      <main className="container">
+      <main className={`container ${chatMode ? 'chat-mode' : ''}`}>
         <div className="themeToggleContainer">
           <button onClick={toggleTheme} className="themeToggleButton" aria-label="Toggle Theme">
             {theme === "dark" ? (
@@ -156,12 +163,12 @@ export default function Home() {
           </button>
         </div>
 
-        <div className="hero">
+        <div className={`hero ${chatMode ? 'hidden' : ''}`}>
           <p className="greeting">Hey , I am Aditya Sanwal</p>
           <h1 className="title">Full Stack Developer</h1>
         </div>
 
-        <div className="profileImageContainer">
+        <div className={`profileImageContainer ${chatMode ? 'minimized' : ''}`}>
           <Image
             src="/profile.png"
             alt="Aditya Sanwal"
@@ -172,53 +179,72 @@ export default function Home() {
           />
         </div>
 
-        <div className="inputWrapper">
-          <input
-            type="text"
-            placeholder="Ask me anything..."
-            className="chatInput"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={handleChat}
-            disabled={isLoading}
-          />
-          <button className="sendButton" onClick={handleChat} disabled={isLoading}>
-            {isLoading ? (
-              <div className="loader"></div>
-            ) : (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
+        {chatMode && (
+          <div className="chat-history">
+            <div className="chat-intro">
+              <p>Hey there! How's it going? What brings you here today?</p>
+            </div>
+            {messages.map((msg, index) => (
+              <div key={index} className={`message ${msg.role}`}>
+                <div className="message-content" dangerouslySetInnerHTML={{ __html: msg.content }} />
+              </div>
+            ))}
+            {isLoading && (
+              <div className="message ai">
+                <div className="message-content typing">
+                  <span>.</span><span>.</span><span>.</span>
+                </div>
+              </div>
             )}
-          </button>
-        </div>
-
-        {response && (
-          <div className="chatResponse" dangerouslySetInnerHTML={{ __html: response }} />
+          </div>
         )}
 
-        <div className="navigationGrid">
-          {cards.map((card, index) => (
-            <div
-              key={index}
-              className="navCard"
-              onClick={() => scrollToSection(card.sectionId)}
-            >
-              <div className="iconWrapper">{card.icon}</div>
-              <span className="cardLabel">{card.label}</span>
-            </div>
-          ))}
+        <div className={`bottom-controls ${chatMode ? 'fixed-bottom' : ''}`}>
+          <div className="navigationGrid">
+            {cards.map((card, index) => (
+              <div
+                key={index}
+                className="navCard"
+                onClick={() => scrollToSection(card.sectionId)}
+              >
+                <div className="iconWrapper">{card.icon}</div>
+                <span className="cardLabel">{card.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="inputWrapper">
+            <input
+              type="text"
+              placeholder="Ask me anything..."
+              className="chatInput"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={handleChat}
+              disabled={isLoading}
+            />
+            <button className="sendButton" onClick={handleChat} disabled={isLoading}>
+              {isLoading ? (
+                <div className="loader"></div>
+              ) : (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              )}
+            </button>
+          </div>
+
+          <div className="watermark">adityasanwal</div>
         </div>
 
-        <div className="watermark">adityasanwal</div>
+        <div className={`main-sections ${chatMode ? 'hidden' : ''}`}>
+          {/* Sections hidden when chatting initially, or we can keep them below */}
+        </div>
       </main>
 
-      {/* Sections */}
-      <AboutSection />
-      <ProjectsSection />
-      <SkillsSection />
-      <ContactSection />
+      {/* Sections component rendered below */}
+
     </>
   );
 }
