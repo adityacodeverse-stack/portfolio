@@ -65,17 +65,121 @@ export default function Home() {
     }
   };
 
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  // Rich Content Templates
+  const PROJECTS_HTML = `
+    <div class="chat-projects-container">
+      <div class="chat-project-card card-gradient-1" onclick="window.open('https://github.com/adityasanwal', '_blank')">
+        <div class="chat-project-content">
+          <span class="chat-project-tag">WebApp</span>
+          <h3 class="chat-project-title">Faplon (E-commerce Website)</h3>
+        </div>
+      </div>
+      <div class="chat-project-card card-gradient-2" onclick="window.open('https://github.com/adityasanwal', '_blank')">
+        <div class="chat-project-content">
+          <span class="chat-project-tag">AI/ML</span>
+          <h3 class="chat-project-title">Retrieval-Augmented Generation (RAG)</h3>
+        </div>
+      </div>
+      <div class="chat-project-card card-gradient-3" onclick="window.open('https://github.com/adityasanwal', '_blank')">
+        <div class="chat-project-content">
+          <span class="chat-project-tag">Backend</span>
+          <h3 class="chat-project-title">Vidtube – Video Platform</h3>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 1rem; color: var(--secondary);">
+      You can check out all my projects above! I'm currently working on exciting things in full-stack dev and robotics.<br/>
+      Is there a specific project you'd like to know more about? 😊
+    </div>
+  `;
+
+  const CONTACT_HTML = `
+    <div class="chat-contact-card">
+      <div class="contact-header">
+        <h3 class="contact-title">Contact Information</h3>
+        <span class="contact-handle">@adityasanwal</span>
+      </div>
+      
+      <a href="mailto:adityasanwal1@gmail.com" class="contact-row">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+        <span class="contact-info-text">adityasanwal1@gmail.com</span>
+      </a>
+      
+      <a href="tel:7906657793" class="contact-row">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+        <span class="contact-info-text">7906657793</span>
+      </a>
+
+      <div class="contact-footer">
+        <a href="https://linkedin.com" target="_blank" class="contact-footer-link">LinkedIn</a>
+        <a href="https://github.com" target="_blank" class="contact-footer-link">GitHub</a>
+      </div>
+    </div>
+    <div style="margin-top: 1rem; color: var(--secondary);">
+      Feel free to reach out via email or phone! I'm always happy to connect. 😊
+    </div>
+  `;
+
+  const handleNavClick = async (action, label) => {
+    // 1. Activate Chat Mode
+    setChatMode(true);
+
+    // 2. Simulate User Message
+    let userText = "";
+    if (action === "me") userText = "Who are you? I want to know more about you.";
+    if (action === "projects") userText = "Show me your projects.";
+    if (action === "skills") userText = "What are your skills? Give me a list of your soft and hard skills.";
+    if (action === "contact") userText = "How can I contact you?";
+    if (action === "resume") userText = "Can I see your resume?";
+
+    // Check if message is already the last one (prevent dupes)
+    // const lastMsg = messages[messages.length - 1];
+    // if (lastMsg && lastMsg.role === 'user' && lastMsg.content === userText) return;
+
+    setMessages(prev => [...prev, { role: 'user', content: userText }]);
+    setIsLoading(true);
+
+    // 3. Simulate AI Response (with delay for realism)
+    setTimeout(() => {
+      let aiContent = "";
+
+      if (action === "me") {
+        aiContent = `Hey! I'm <strong>Aditya Sanwal</strong>, a passionate Full Stack Developer based in India. 
+        <br/><br/>I specialize in building scalable web applications using <strong>Next.js, React, Node.js</strong>, and modern cloud technologies. 
+        I love solving complex problems and creating beautiful, intuitive user interfaces.`;
+      }
+      else if (action === "projects") {
+        aiContent = PROJECTS_HTML;
+      }
+      else if (action === "skills") {
+        aiContent = `Here are my technical skills:<br/><br/>
+        <strong>Hard Skills:</strong><br/>
+        • Frontend: Next.js, React, Tailwind CSS, TypeScript<br/>
+        • Backend: Node.js, Express, Python, PostgreSQL<br/>
+        • Tools: Docker, AWS, Git, Figma<br/><br/>
+        <strong>Soft Skills:</strong><br/>
+        • Problem Solving<br/>
+        • Team Collaboration<br/>
+        • Effective Communication<br/>
+        • Adaptability`;
+      }
+      else if (action === "contact") {
+        aiContent = CONTACT_HTML;
+      }
+      else if (action === "resume") {
+        aiContent = `You can view or download my resume from the button below.<br/><br/>
+         <a href="/resume.pdf" target="_blank" style="padding: 0.5rem 1rem; background: var(--primary); color: white; border-radius: 8px; text-decoration: none;">Download Resume</a>`;
+      }
+
+      setMessages(prev => [...prev, { role: 'ai', content: aiContent }]);
+      setIsLoading(false);
+    }, 800);
   };
 
   const cards = [
     {
       label: "Me",
-      sectionId: "me",
+      action: "me",
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -85,7 +189,7 @@ export default function Home() {
     },
     {
       label: "Projects",
-      sectionId: "projects",
+      action: "projects",
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
@@ -95,7 +199,7 @@ export default function Home() {
     },
     {
       label: "Skills",
-      sectionId: "skills",
+      action: "skills",
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <polygon points="12 2 2 7 12 12 22 7 12 2" />
@@ -106,7 +210,7 @@ export default function Home() {
     },
     {
       label: "Contact",
-      sectionId: "contact",
+      action: "contact",
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
@@ -118,7 +222,7 @@ export default function Home() {
     },
     {
       label: "Resume",
-      sectionId: "resume",
+      action: "resume",
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -205,7 +309,7 @@ export default function Home() {
               <div
                 key={index}
                 className="navCard"
-                onClick={() => scrollToSection(card.sectionId)}
+                onClick={() => handleNavClick(card.action, card.label)}
               >
                 <div className="iconWrapper">{card.icon}</div>
                 <span className="cardLabel">{card.label}</span>
