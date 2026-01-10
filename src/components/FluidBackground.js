@@ -1418,10 +1418,7 @@ export default function FluidBackground({ theme }) {
                 }
             });
 
-            window.addEventListener("keydown", (e) => {
-                if (e.code === "KeyP") config.PAUSED = !config.PAUSED;
-                if (e.key === " ") splatStack.push(parseInt(Math.random() * 20) + 5);
-            });
+
 
             function updatePointerDownData(pointer, id, posX, posY) {
                 pointer.id = id;
