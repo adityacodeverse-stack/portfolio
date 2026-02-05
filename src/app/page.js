@@ -68,19 +68,19 @@ export default function Home() {
   // Rich Content Templates
   const PROJECTS_HTML = `
     <div class="chat-projects-container">
-      <div class="chat-project-card card-gradient-1" onclick="window.open('https://knowva-ai.vercel.app/', '_blank')">
+      <div class="chat-project-card" style="background: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=600') center/cover no-repeat;" onclick="window.open('https://knowva-ai.vercel.app/', '_blank')">
         <div class="chat-project-content">
           <span class="chat-project-tag">AI/ML</span>
           <h3 class="chat-project-title">Knowva AI (RAG)</h3>
         </div>
       </div>
-      <div class="chat-project-card card-gradient-2" onclick="window.open('https://www.apsaradiamond.com', '_blank')">
+      <div class="chat-project-card" style="background: url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=600') center/cover no-repeat;" onclick="window.open('https://www.apsaradiamond.com', '_blank')">
         <div class="chat-project-content">
           <span class="chat-project-tag">Freelance</span>
           <h3 class="chat-project-title">Apsara Diamond</h3>
         </div>
       </div>
-      <div class="chat-project-card card-gradient-3" onclick="window.open('https://www.faplon.com', '_blank')">
+      <div class="chat-project-card" style="background: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=600') center/cover no-repeat;" onclick="window.open('https://www.faplon.com', '_blank')">
         <div class="chat-project-content">
           <span class="chat-project-tag">Freelance</span>
           <h3 class="chat-project-title">Faplon</h3>
@@ -100,14 +100,14 @@ export default function Home() {
         <span class="contact-handle">@adityasanwal</span>
       </div>
       
-      <a href="mailto:adityasanwal1@gmail.com" class="contact-row">
+      <a href="mailto:${process.env.NEXT_PUBLIC_EMAIL}" class="contact-row">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-        <span class="contact-info-text">adityasanwal1@gmail.com</span>
+        <span class="contact-info-text">${process.env.NEXT_PUBLIC_EMAIL}</span>
       </a>
       
-      <a href="tel:7906657793" class="contact-row">
+      <a href="tel:${process.env.NEXT_PUBLIC_PHONE_NUMBER}" class="contact-row">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-        <span class="contact-info-text">7906657793</span>
+        <span class="contact-info-text">${process.env.NEXT_PUBLIC_PHONE_NUMBER}</span>
       </a>
 
       <div class="contact-footer">
@@ -144,31 +144,28 @@ export default function Home() {
       let aiContent = "";
 
       if (action === "me") {
-        aiContent = `Hey! I'm <strong>Aditya Sanwal</strong>, a passionate Full Stack Developer based in India. 
-        <br/><br/>I specialize in building scalable web applications using <strong>Next.js, React, Node.js</strong>, and modern cloud technologies. 
-        I love solving complex problems and creating beautiful, intuitive user interfaces.`;
+        aiContent = `Hey! I'm <strong>Aditya Sanwal</strong>, a Full-Stack Developer based in India. 
+        <br/><br/>I specialize in building scalable applications using <strong>React.js, Node.js, Express.js, FastAPI, TypeScript, and AWS</strong>.
+        <br/><br/>I have experience working with startups like <strong>Bilwg Services, Astroverse</strong>, and <strong>Shipotle Tech</strong>, as well as freelance projects.
+        <br/>I love solving complex problems and creating performance-optimized applications.`;
       }
       else if (action === "projects") {
         aiContent = PROJECTS_HTML;
       }
       else if (action === "skills") {
         aiContent = `Here are my technical skills:<br/><br/>
-        <strong>Hard Skills:</strong><br/>
-        • Frontend: Next.js, React, Tailwind CSS, TypeScript<br/>
-        • Backend: Node.js, Express, Python, PostgreSQL<br/>
-        • Tools: Docker, AWS, Git, Figma<br/><br/>
-        <strong>Soft Skills:</strong><br/>
-        • Problem Solving<br/>
-        • Team Collaboration<br/>
-        • Effective Communication<br/>
-        • Adaptability`;
+        <strong>Languages:</strong> JavaScript, TypeScript, Python, C++, C, SQL<br/>
+        <strong>Frontend:</strong> React.js, Next.js, HTML5, CSS3, TailwindCSS, Responsive Design<br/>
+        <strong>Backend:</strong> Node.js, Express.js, FastAPI, RESTful APIs, Microservices, .NET<br/>
+        <strong>Databases:</strong> MongoDB, Supabase, PostgreSQL, Vector DBs<br/>
+        <strong>Cloud/Ops:</strong> AWS (EC2, S3), Docker, CI/CD, Git`;
       }
       else if (action === "contact") {
         aiContent = CONTACT_HTML;
       }
       else if (action === "resume") {
         aiContent = `You can view or download my resume from the button below.<br/><br/>
-         <a href="/resume.pdf" target="_blank" style="padding: 0.5rem 1rem; background: var(--primary); color: white; border-radius: 8px; text-decoration: none;">Download Resume</a>`;
+         <a href="https://drive.google.com/file/d/1sQPckwQ938rHCx4xo4FDT5PrNBIUfL9B/view?usp=sharing" target="_blank" style="padding: 0.5rem 1rem; background: var(--primary); color: white; border-radius: 8px; text-decoration: none;">View Resume</a>`;
       }
 
       setMessages(prev => [...prev, { role: 'ai', content: aiContent }]);
@@ -343,7 +340,10 @@ export default function Home() {
         </div>
 
         <div className={`main-sections ${chatMode ? 'hidden' : ''}`}>
-          {/* Sections hidden when chatting initially, or we can keep them below */}
+          {/* <AboutSection />
+          <ProjectsSection />
+          <SkillsSection />
+          <ContactSection /> */}
         </div>
       </main>
 

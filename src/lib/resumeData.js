@@ -1,11 +1,9 @@
 export const resumeData = {
     name: "Aditya Sanwal",
-    contact: {
-        phone: "7906657793",
-        email: "adityasanwal1@gmail.com",
-        linkedin: "linkedin.com",
-        github: "github.com"
-    },
+    // contact: {
+    //     linkedin: "linkedin.com",
+    //     github: "github.com"
+    // },
     summary: "Full-stack developer skilled in API Development, Responsive Design, and Authentication (JWT). Experienced with React Hooks, MongoDB Aggregation, and building RESTful APIs. Familiar with CI/CD pipelines for scalable deployments.",
 
     education: {

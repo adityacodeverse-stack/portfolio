@@ -8,7 +8,7 @@ export default function ProjectsSection() {
             tech: ["Next.js", "AI/ML", "RAG"],
             github: "https://github.com/adityasanwal",
             demo: "https://knowva-ai.vercel.app/",
-            image: "🤖",
+            image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800",
             featured: true
         },
         {
@@ -17,7 +17,7 @@ export default function ProjectsSection() {
             tech: ["React", "Web Design", "Freelance"],
             github: "https://github.com/adityasanwal",
             demo: "https://www.apsaradiamond.com",
-            image: "💎",
+            image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=800",
             featured: true
         },
         {
@@ -26,7 +26,7 @@ export default function ProjectsSection() {
             tech: ["E-commerce", "Next.js", "Freelance"],
             github: "https://github.com/adityasanwal",
             demo: "https://www.faplon.com",
-            image: "🛍️",
+            image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=800",
             featured: true
         }
     ];
@@ -52,7 +52,13 @@ export default function ProjectsSection() {
                             className={`project-card ${project.featured ? 'featured' : ''}`}
                         >
                             <div className="project-header">
-                                <div className="project-icon">{project.image}</div>
+                                <div className="project-image-container">
+                                    <img
+                                        src={project.image}
+                                        alt={project.title}
+                                        className="project-image"
+                                    />
+                                </div>
                                 {project.featured && <span className="featured-badge">⭐ Featured</span>}
                             </div>
 

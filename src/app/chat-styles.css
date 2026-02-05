@@ -203,7 +203,12 @@
 .fixed-bottom .chatInput {
     padding: 1rem 3.5rem 1rem 1.5rem;
     /* Slightly smaller padding */
+    /* Slightly smaller padding */
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] .chatInput {
+    color: white;
 }
 
 /* Responsive Chat Adjustments */

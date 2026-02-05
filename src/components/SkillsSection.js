@@ -3,20 +3,28 @@
 export default function SkillsSection() {
     const skillCategories = [
         {
+            category: "Languages",
+            skills: ["JavaScript", "TypeScript", "Python", "C++", "C", "SQL"]
+        },
+        {
             category: "Frontend",
-            skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML/CSS", "JavaScript"]
+            skills: ["React.js", "Next.js", "HTML5", "CSS3", "TailwindCSS", "UI/UX"]
         },
         {
             category: "Backend",
-            skills: ["Node.js", "Express", "Python", "REST APIs", "GraphQL", "WebSockets"]
+            skills: ["Node.js", "Express.js", "FastAPI", "RESTful APIs", ".NET Framework", "Microservices"]
         },
         {
-            category: "Database",
-            skills: ["MongoDB", "PostgreSQL", "MySQL", "Firebase", "Redis"]
+            category: "Databases",
+            skills: ["MongoDB", "Supabase", "PostgreSQL", "Vector Databases", "Redis"]
         },
         {
-            category: "Tools & Others",
-            skills: ["Git", "Docker", "AWS", "Vercel", "Figma", "Postman"]
+            category: "Cloud & DevOps",
+            skills: ["AWS (EC2, S3)", "Docker", "CI/CD", "Git", "GitHub"]
+        },
+        {
+            category: "Tools",
+            skills: ["Postman", "Figma", "VS Code", "JWT Authentication", "Agile/Scrum"]
         }
     ];
 

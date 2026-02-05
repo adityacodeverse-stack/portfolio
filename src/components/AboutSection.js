@@ -7,24 +7,25 @@ export default function AboutSection() {
                 <h2 className="section-title">About Me</h2>
                 <div className="section-content">
                     <p className="text-lg mb-4">
-                        Hi! I'm <strong>Aditya Sanwal</strong>, a passionate Full Stack Developer
-                        with expertise in building modern, scalable web applications.
+                        Hi! I'm <strong>Aditya Sanwal</strong>, a Full-Stack Developer experienced in building scalable applications using
+                        <strong> React.js, Node.js, Express.js, FastAPI, TypeScript,</strong> and <strong>AWS</strong>.
                     </p>
                     <p className="text-base mb-4">
-                        I love creating beautiful user interfaces with React and Next.js,
-                        while building robust backends with Node.js and databases like PostgreSQL and MongoDB.
+                        I specialize in RESTful API development, microservices architecture, and cloud deployment (EC2, S3).
+                        Proficient in designing robust database schemas with MongoDB and Supabase, and optimizing application performance
+                        for seamless user experiences.
                     </p>
                     <div className="stats-grid">
                         <div className="stat-card">
-                            <div className="stat-number">3+</div>
+                            <div className="stat-number">2+</div>
                             <div className="stat-label">Years Experience</div>
                         </div>
                         <div className="stat-card">
-                            <div className="stat-number">20+</div>
+                            <div className="stat-number">10+</div>
                             <div className="stat-label">Projects Completed</div>
                         </div>
                         <div className="stat-card">
-                            <div className="stat-number">10+</div>
+                            <div className="stat-number">20+</div>
                             <div className="stat-label">Technologies</div>
                         </div>
                     </div>
