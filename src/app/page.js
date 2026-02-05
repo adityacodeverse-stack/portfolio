@@ -111,8 +111,8 @@ export default function Home() {
       </a>
 
       <div class="contact-footer">
-        <a href="https://linkedin.com" target="_blank" class="contact-footer-link">LinkedIn</a>
-        <a href="https://github.com" target="_blank" class="contact-footer-link">GitHub</a>
+        <a href="https://www.linkedin.com/in/aditya-sanwal-83b65331a/" target="_blank" class="contact-footer-link">LinkedIn</a>
+        <a href="https://github.com/Aditya-edith" target="_blank" class="contact-footer-link">GitHub</a>
       </div>
     </div>
     <div style="margin-top: 1rem; color: var(--secondary);">
@@ -232,12 +232,50 @@ export default function Home() {
     },
   ];
 
+  // Typewriter Effect Logic
+  const titles = ["Full Stack Developer", "Freelancer"];
+  const [displayedText, setDisplayedText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [loopNum, setLoopNum] = useState(0);
+  const [typingSpeed, setTypingSpeed] = useState(150);
+
+  useEffect(() => {
+    const handleType = () => {
+      const i = loopNum % titles.length;
+      const fullText = titles[i];
+
+      setDisplayedText(isDeleting
+        ? fullText.substring(0, displayedText.length - 1)
+        : fullText.substring(0, displayedText.length + 1)
+      );
+
+      setTypingSpeed(isDeleting ? 30 : 150);
+
+      if (!isDeleting && displayedText === fullText) {
+        setTimeout(() => setIsDeleting(true), 2000); // Pause at end
+      } else if (isDeleting && displayedText === "") {
+        setIsDeleting(false);
+        setLoopNum(loopNum + 1);
+        setTypingSpeed(500);
+      }
+    };
+
+    const timer = setTimeout(handleType, typingSpeed);
+    return () => clearTimeout(timer);
+  }, [displayedText, isDeleting, loopNum, typingSpeed]);
+
   return (
     <>
       <style jsx global>{`
         html,
         body {
           background: transparent !important;
+        }
+        .blinking-cursor {
+          animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+          50% { opacity: 0; }
         }
       `}</style>
       <FluidBackground theme={theme} />
@@ -266,7 +304,9 @@ export default function Home() {
 
         <div className={`hero ${chatMode ? 'hidden' : ''}`}>
           <p className="greeting">Hey , I am Aditya Sanwal</p>
-          <h1 className="title">Full Stack Developer</h1>
+          <h1 className="title">
+            {displayedText}<span className="blinking-cursor">|</span>
+          </h1>
         </div>
 
         <div className={`profileImageContainer ${chatMode ? 'minimized' : ''}`}>
@@ -348,6 +388,20 @@ export default function Home() {
       </main>
 
       {/* Sections component rendered below */}
+
+      <a
+        href="https://drive.google.com/file/d/1sQPckwQ938rHCx4xo4FDT5PrNBIUfL9B/view?usp=drive_link"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="knowTheCodeBtn"
+        aria-label="Know the Code"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+        <span className="btnText">Know the Coder</span>
+      </a>
 
     </>
   );
