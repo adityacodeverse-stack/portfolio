@@ -68,22 +68,22 @@ export default function Home() {
   // Rich Content Templates
   const PROJECTS_HTML = `
     <div class="chat-projects-container">
-      <div class="chat-project-card card-gradient-1" onclick="window.open('https://github.com/adityasanwal', '_blank')">
-        <div class="chat-project-content">
-          <span class="chat-project-tag">WebApp</span>
-          <h3 class="chat-project-title">Faplon (E-commerce Website)</h3>
-        </div>
-      </div>
-      <div class="chat-project-card card-gradient-2" onclick="window.open('https://github.com/adityasanwal', '_blank')">
+      <div class="chat-project-card card-gradient-1" onclick="window.open('https://knowva-ai.vercel.app/', '_blank')">
         <div class="chat-project-content">
           <span class="chat-project-tag">AI/ML</span>
-          <h3 class="chat-project-title">Retrieval-Augmented Generation (RAG)</h3>
+          <h3 class="chat-project-title">Knowva AI (RAG)</h3>
         </div>
       </div>
-      <div class="chat-project-card card-gradient-3" onclick="window.open('https://github.com/adityasanwal', '_blank')">
+      <div class="chat-project-card card-gradient-2" onclick="window.open('https://www.apsaradiamond.com', '_blank')">
         <div class="chat-project-content">
-          <span class="chat-project-tag">Backend</span>
-          <h3 class="chat-project-title">Vidtube – Video Platform</h3>
+          <span class="chat-project-tag">Freelance</span>
+          <h3 class="chat-project-title">Apsara Diamond</h3>
+        </div>
+      </div>
+      <div class="chat-project-card card-gradient-3" onclick="window.open('https://www.faplon.com', '_blank')">
+        <div class="chat-project-content">
+          <span class="chat-project-tag">Freelance</span>
+          <h3 class="chat-project-title">Faplon</h3>
         </div>
       </div>
     </div>

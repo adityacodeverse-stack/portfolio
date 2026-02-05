@@ -3,58 +3,31 @@
 export default function ProjectsSection() {
     const projects = [
         {
-            title: "E-Commerce Platform",
-            description: "Full-stack e-commerce solution with payment integration, inventory management, and admin dashboard. Built with modern React patterns and scalable architecture.",
-            tech: ["Next.js", "Node.js", "MongoDB", "Stripe"],
+            title: "Knowva AI (RAG)",
+            description: "Advanced Retrieval-Augmented Generation system offering intelligent document interaction and AI-powered insights.",
+            tech: ["Next.js", "AI/ML", "RAG"],
             github: "https://github.com/adityasanwal",
-            demo: "https://example.com",
+            demo: "https://knowva-ai.vercel.app/",
+            image: "🤖",
+            featured: true
+        },
+        {
+            title: "Apsara Diamond",
+            description: "Premium freelance website designed for Apsara Diamond, showcasing elegance and luxury in jewelry.",
+            tech: ["React", "Web Design", "Freelance"],
+            github: "https://github.com/adityasanwal",
+            demo: "https://www.apsaradiamond.com",
+            image: "💎",
+            featured: true
+        },
+        {
+            title: "Faplon",
+            description: "A comprehensive e-commerce platform built for efficient online retail and seamless user experience.",
+            tech: ["E-commerce", "Next.js", "Freelance"],
+            github: "https://github.com/adityasanwal",
+            demo: "https://www.faplon.com",
             image: "🛍️",
             featured: true
-        },
-        {
-            title: "Task Management App",
-            description: "Collaborative task management system with real-time updates, team collaboration features, and intuitive drag-and-drop interface.",
-            tech: ["React", "Firebase", "Tailwind"],
-            github: "https://github.com/adityasanwal",
-            demo: "https://example.com",
-            image: "✅",
-            featured: true
-        },
-        {
-            title: "AI Portfolio Assistant",
-            description: "Interactive portfolio with AI-powered chat using Google Gemini, fluid WebGL animations, and glassmorphism design.",
-            tech: ["Next.js", "Gemini AI", "WebGL"],
-            github: "https://github.com/adityasanwal",
-            demo: "#",
-            image: "🎨",
-            featured: true
-        },
-        {
-            title: "Weather Dashboard",
-            description: "Real-time weather application with location-based forecasts, interactive maps, and detailed analytics.",
-            tech: ["React", "OpenWeather API", "Chart.js"],
-            github: "https://github.com/adityasanwal",
-            demo: "https://example.com",
-            image: "🌤️",
-            featured: false
-        },
-        {
-            title: "Social Media Analytics",
-            description: "Analytics dashboard for tracking social media metrics with beautiful visualizations and export capabilities.",
-            tech: ["Vue.js", "D3.js", "Express"],
-            github: "https://github.com/adityasanwal",
-            demo: "https://example.com",
-            image: "📊",
-            featured: false
-        },
-        {
-            title: "Blog Platform",
-            description: "Modern blogging platform with markdown support, SEO optimization, and content management system.",
-            tech: ["Next.js", "MDX", "Prisma"],
-            github: "https://github.com/adityasanwal",
-            demo: "https://example.com",
-            image: "📝",
-            featured: false
         }
     ];
 
