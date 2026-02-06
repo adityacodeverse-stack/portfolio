@@ -31,12 +31,12 @@ export default function ContactSection() {
                             I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.
                         </p>
                         <div className="contact-links">
-                            <a href="mailto:adityasanwal1@gmail.com" className="contact-link">
+                            <a href={`mailto:${process.env.NEXT_PUBLIC_EMAIL}`} className="contact-link">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                     <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                                 </svg>
-                                adityasanwal1@gmail.com
+                                {process.env.NEXT_PUBLIC_EMAIL}
                             </a>
                             <a href="https://www.linkedin.com/in/aditya-sanwal-83b65331a/" className="contact-link" target="_blank">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

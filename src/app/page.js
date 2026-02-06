@@ -10,6 +10,7 @@ import ContactSection from "../components/ContactSection";
 import "./portfolio.css";
 import "./sections.css";
 import "./chat-styles.css";
+import { resumeData } from "../lib/resumeData";
 
 export default function Home() {
   const [theme, setTheme] = useState(null);
@@ -68,24 +69,14 @@ export default function Home() {
   // Rich Content Templates
   const PROJECTS_HTML = `
     <div class="chat-projects-container">
-      <div class="chat-project-card" style="background: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=600') center/cover no-repeat;" onclick="window.open('https://knowva-ai.vercel.app/', '_blank')">
-        <div class="chat-project-content">
-          <span class="chat-project-tag">AI/ML</span>
-          <h3 class="chat-project-title">Knowva AI (RAG)</h3>
+      ${resumeData.projects.map(project => `
+        <div class="chat-project-card" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('${project.image}') center/cover no-repeat;" ${project.link ? `onclick="window.open('${project.link}', '_blank')"` : ''}>
+          <div class="chat-project-content">
+            <span class="chat-project-tag">${project.technologies[0]}</span>
+            <h3 class="chat-project-title">${project.name}</h3>
+          </div>
         </div>
-      </div>
-      <div class="chat-project-card" style="background: url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=600') center/cover no-repeat;" onclick="window.open('https://www.apsaradiamond.com', '_blank')">
-        <div class="chat-project-content">
-          <span class="chat-project-tag">Freelance</span>
-          <h3 class="chat-project-title">Apsara Diamond</h3>
-        </div>
-      </div>
-      <div class="chat-project-card" style="background: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=600') center/cover no-repeat;" onclick="window.open('https://www.faplon.com', '_blank')">
-        <div class="chat-project-content">
-          <span class="chat-project-tag">Freelance</span>
-          <h3 class="chat-project-title">Faplon</h3>
-        </div>
-      </div>
+      `).join('')}
     </div>
     <div style="margin-top: 1rem; color: var(--secondary);">
       You can check out all my projects above! I'm currently working on exciting things in full-stack dev and robotics.<br/>
